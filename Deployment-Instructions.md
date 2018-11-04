@@ -1,4 +1,4 @@
-# 16.10 with nginx, no docker
+# 16.04 with nginx, no docker
 
 Install some dependencies.                                                                    
 
@@ -30,3 +30,15 @@ Get your SSL certificate for HTTPS. Redirect 80 to 443 when asked.
 Get the repository.
 
     git clone https://github.com/kyzn/PRC.git && cd PRC
+
+Start a new DB                                                                                                                      
+
+    sqlite3 prc.db < prc.sql
+
+More dependencies
+
+    carton install
+
+
+
+
