@@ -1,0 +1,32 @@
+# 16.10 with nginx, no docker
+
+Install some dependencies.                                                                    
+
+    add-apt-repository ppa:certbot/certbot
+    apt update
+    apt install -y gcc libssl-dev make memcached nginx sqlite3
+    curl -L http://cpanmin.us | perl - App::cpanminus
+    cpanm Carton Starman
+
+Set up nginx.
+
+    regx="perl -i -pe"
+    nconf=/etc/nginx/sites-available/default
+    cp $nconf "$nconf.backup"
+    chmod a-w "$nconf.backup"
+    $regx 's/(\tserver_name) _/$1 pullrequest.club www.pullrequest.club/' $nconf
+    systemctl reload nginx
+
+Set up firewall.
+
+    ufw enable
+    ufw allow 'Nginx Full'
+
+Get your SSL certificate for HTTPS. Redirect 80 to 443 when asked.
+
+    apt install python-certbot-nginx
+    certbot --nginx -d pullrequest.club -d www.pullrequest.club
+
+Get the repository.
+
+    git clone https://github.com/kyzn/PRC.git && cd PRC
