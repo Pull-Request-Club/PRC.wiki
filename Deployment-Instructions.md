@@ -15,6 +15,7 @@ Set up nginx.
     cp $nconf "$nconf.backup"
     chmod a-w "$nconf.backup"
     $regx 's/(\tserver_name) _/$1 pullrequest.club www.pullrequest.club/' $nconf
+    $regx 's{try_files \$uri \$uri/ =404}{include fastcgi_params; fastcgi_pass unix:/tmp/prc.socket}g' $nconf
     systemctl reload nginx
 
 Set up firewall.
@@ -39,6 +40,6 @@ More dependencies
 
     carton install
 
+Run.
 
-
-
+    script/prc_fastcgi.pl -l /tmp/prc.socket -n 5 -p /tmp/prc.pid -d
