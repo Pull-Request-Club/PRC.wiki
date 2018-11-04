@@ -1,3 +1,7 @@
+Add a new model. Create new result classes.
+
+    script/prc_create.pl model PRCDB DBIC::Schema PRC::Schema create=static components=TimeStamp dbi:SQLite:prc.db on_connect_do="PRAGMA foreign_keys = ON"
+
 Uninstall nginx and cleanup.
 
     apt purge -y nginx nginx-common && apt autoremove -y
