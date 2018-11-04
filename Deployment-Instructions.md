@@ -42,4 +42,4 @@ More dependencies
 
 Run.
 
-    script/prc_fastcgi.pl -l /tmp/prc.socket -n 5 -p /tmp/prc.pid -d
+    CLIENT_ID=... CLIENT_SECRET=... carton exec script/prc_fastcgi.pl -l /tmp/prc.socket -n 5 -p /tmp/prc.pid -d
