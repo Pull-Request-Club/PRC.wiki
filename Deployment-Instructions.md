@@ -1,6 +1,6 @@
 # 16.04 with nginx, no docker
 
-Install some dependencies.                                                                    
+Install some dependencies.
 
     add-apt-repository ppa:certbot/certbot
     apt update
@@ -32,7 +32,7 @@ Get the repository.
 
     git clone https://github.com/kyzn/PRC.git && cd PRC
 
-Start a new DB                                                                                                                      
+Start a new DB.
 
     sqlite3 prc.db < prc.sql
 
