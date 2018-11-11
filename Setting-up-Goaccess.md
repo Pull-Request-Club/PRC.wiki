@@ -1,0 +1,26 @@
+1. Install goaccess
+
+    apt install goaccess
+
+2. Create basic authentication file. Replace `$USER` with username. Second command will ask you to type password in.
+
+    sudo sh -c "echo -n '$USER:' >> /var/www/html/goaccess/.htpasswd"
+    sudo sh -c "openssl passwd -apr1 >> /var/www/html/goaccess/.htpasswd"
+
+3) Add this to `/etc/nginx/sites-available/default`:
+
+    location ^~ /goaccess/ {
+      try_files $uri $uri/ =404;
+      auth_basic "Restricted area.";
+      auth_basic_user_file /var/www/html/goaccess/.htpasswd;                                                                                                                                                        
+    }   
+
+4) Add following to `/etc/goaccess.conf`, or alternatively uncomment lines 12, 28 and 54.
+
+    time-format %H:%M:%S
+    date-format %d/%b/%Y
+    log-format %h %^[%d:%t %^] "%r" %s %b "%R" "%u"
+
+5) Add following root crontab with `sudo crontab -e`.
+
+    0 * * * * zcat -f /var/log/nginx/access.log* | goaccess --log-format=COMBINED > /var/www/html/goaccess/index.html
