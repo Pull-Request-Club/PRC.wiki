@@ -37,3 +37,20 @@ Run with starman, with SSL.
       --ssl-key-file=/etc/letsencrypt/live/pullrequest.club/privkey.pem \
       --ssl-cert-file=/etc/letsencrypt/live/pullrequest.club/fullchain.pem \
       prc.psgi
+
+Manually getting people that expect an assignment.
+
+    select user_id, github_login, is_deactivated, tos_agree_time
+    from user where assignment_level = 10;
+
+Manually getting repos that expects an assignee.
+
+    select repo_id, github_full_name,
+    github_open_issues_count as issue,
+    github_stargazers_count as star from repo
+    where accepting_assignees = 1 and gone_missing = 0
+    and user_id in (
+      select user_id from user where assignee_level = 10
+      and is_deactivated = 0
+    )
+    order by issue,star;
