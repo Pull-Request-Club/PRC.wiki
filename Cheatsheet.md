@@ -55,3 +55,11 @@ Manually getting repos that expects an assignee.
       and is_deactivated = 0
     )
     order by issue,star;
+
+Get a list of all assignments
+
+    select user.github_login, user.user_id, repo.repo_id,
+    repo.github_full_name, status
+    from assignment
+    join repo on repo.repo_id = assignment.repo_id
+    join user on user.user_id = assignment.user_id;
