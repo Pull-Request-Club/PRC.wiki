@@ -45,6 +45,7 @@ Manually getting people that expect an assignment.
 
 Manually getting repos that expects an assignee.
 
+    .width 5 50 5 5
     select repo_id, github_full_name,
     github_open_issues_count as issue,
     github_stargazers_count as star from repo
