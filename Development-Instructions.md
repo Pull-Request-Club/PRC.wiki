@@ -12,10 +12,15 @@ Build database.
 
     sqlite3 prc.db < prc.sql
 
-Run all tests.
+To get actual users, you will need to set up a GitHub app for Development purposes only. 
+ - Go to https://github.com/settings/applications/new to create a new GitHub OAuth app.
+ - Make sure the callback url points to localhost (eg: `http://localhost:3000/callback`)
+ - Note your `Client ID` and `Client Secret`.
+
+Run all tests. (This is WIP)
 
     prove -lmv t/*
 
-Run the app locally.
+Run the app locally. Copy your Client ID and Client Secret.
 
     CLIENT_ID=... CLIENT_SECRET=... DBIC_TRACE=1 script/prc_server.pl -r -d
