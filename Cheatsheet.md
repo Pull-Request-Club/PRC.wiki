@@ -84,3 +84,10 @@ Get a list of all assignments
     from assignment
     join repo on repo.repo_id = assignment.repo_id
     join user on user.user_id = assignment.user_id;
+
+Authors & count of assignments of their repos
+
+    select github_login, count(*) from assignment
+    join repo on repo.repo_id = assignment.repo_id
+    join user on repo.user_id = user.user_id
+    group by 1 order by 2;
