@@ -78,8 +78,9 @@ Same as above, limited to repos that never had a completed assignment.
 
 Get a list of all assignments
 
-    select user.github_login, user.user_id, repo.repo_id,
-    repo.github_full_name, status
+    select strftime('%m', month) as month,
+    user.github_login, user.user_id,
+    repo.repo_id, repo.github_full_name, status
     from assignment
     join repo on repo.repo_id = assignment.repo_id
     join user on user.user_id = assignment.user_id;
