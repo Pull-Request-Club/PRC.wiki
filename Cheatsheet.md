@@ -45,8 +45,9 @@ Manually getting people that expect an assignment.
 
 Manually getting repos that expects an assignee.
 
-    .width 5 50 5 5
+    .width 5 50 10 5 5
     select repo_id, github_full_name,
+    github_language as lang,
     github_open_issues_count as issue,
     github_stargazers_count as star from repo
     where accepting_assignees = 1 and gone_missing = 0
@@ -58,8 +59,9 @@ Manually getting repos that expects an assignee.
 
 Same as above, limited to repos that never had a completed assignment.
 
-    .width 5 50 5 5
+    .width 5 50 10 5 5
     select repo_id, github_full_name,
+    github_language as lang,
     github_open_issues_count as issue,
     github_stargazers_count as star from repo
     where accepting_assignees = 1 and gone_missing = 0
