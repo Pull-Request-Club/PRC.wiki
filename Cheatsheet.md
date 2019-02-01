@@ -56,6 +56,24 @@ Manually getting repos that expects an assignee.
     )
     order by issue,star;
 
+Same as above, limited to repos that never had a completed assignment.
+
+    .width 5 50 5 5
+    select repo_id, github_full_name,
+    github_open_issues_count as issue,
+    github_stargazers_count as star from repo
+    where accepting_assignees = 1 and gone_missing = 0
+    and not exists (
+      select * from assignment where
+      assignment.repo_id = repo.repo_id
+      and assignment.status = 10
+    )
+    and user_id in (
+      select user_id from user where assignee_level = 10
+      and is_deactivated = 0
+    )
+    order by issue,star;
+
 Get a list of all assignments
 
     select user.github_login, user.user_id, repo.repo_id,
