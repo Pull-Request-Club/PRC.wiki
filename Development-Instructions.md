@@ -4,6 +4,7 @@ Get the repository.
 
 Install dependencies.
 
+    sudo apt-get install memcached sqlite3 libssl-dev zlib1g-dev
     curl -L http://cpanmin.us | perl - App::cpanminus
     cpanm Carton Starman
     carton install
@@ -23,4 +24,4 @@ Run all tests. (This is WIP)
 
 Run the app locally. Copy your Client ID and Client Secret.
 
-    CLIENT_ID=... CLIENT_SECRET=... DBIC_TRACE=1 script/prc_server.pl -r -d
+    CLIENT_ID=... CLIENT_SECRET=... DBIC_TRACE=1 carton exec script/prc_server.pl -r -d
