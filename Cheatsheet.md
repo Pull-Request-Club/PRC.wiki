@@ -38,10 +38,17 @@ Run with starman, with SSL.
       --ssl-cert-file=/etc/letsencrypt/live/pullrequest.club/fullchain.pem \
       prc.psgi
 
-Manually getting people that expect an assignment.
+Manually getting people that will get an assignment.
 
     select user_id, github_login, is_deactivated, tos_agree_time
-    from user where assignment_level = 10;
+    from user u
+    where assignment_level = 10
+    and is_deactivated =0
+    and not exists (
+      select * from assignment a
+      where u.user_id = a.user_id
+      and a.status = 0
+    );
 
 Manually getting repos that expects an assignee.
 
