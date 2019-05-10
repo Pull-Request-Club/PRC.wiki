@@ -1,4 +1,4 @@
-We are going to use Sqitch for database migrations. [See here](https://sqitch.org/docs/manual/sqitchtutorial-sqlite/) for a quick tutorial.
+We are going to use Sqitch for database migrations. [See this link](https://sqitch.org/docs/manual/sqitchtutorial-sqlite/) for a quick tutorial.
 
 ## Initial setup
 
@@ -21,6 +21,15 @@ Replace `explanatory-name` with something short that explains what this migratio
 
 - Put your deploy query to deploy file between `BEGIN` and `COMMIT`.
 - Put your revert query to revert file between `BEGIN` and `COMMIT`.
+- Put your verify query to verify file between `BEGIN` and `ROLLBACK`.
+- Deploy sqitch on your `prc.db` with `sqitch deploy db:sqlite:prc.db`.
+- Verify sqitch on your `prc.db` with `sqitch verify db:sqlite:new.db`.
+- Test reverting all sqitch on *a copy of* your `prc.db` with `sqitch revert db:sqlite:prc_copy.db`.
+- If all went well, get rid of `prc_copy.db` and keep going with `prc.db` with latest migration deployed.
 
-WIP.
+## Deploying a migration
 
+This will be needed when someone else submit a database migration, and you need to update your existing database.
+
+- Go to latest master (or wherever this new migration is).
+- Run `sqitch deploy db:sqlite:prc.db`.
