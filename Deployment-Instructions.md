@@ -6,7 +6,7 @@ Install some dependencies.
     apt update
     apt install -y gcc libssl-dev make memcached nginx sqlite3
     curl -L http://cpanmin.us | perl - App::cpanminus
-    cpanm Carton Starman
+    cpanm Carton Starman App::Sqitch
 
 Set up nginx.
 
@@ -34,7 +34,7 @@ Get the repository.
 
 Start a new DB.
 
-    sqlite3 prc.db < prc.sql
+    sqitch deploy db:sqlite:prc.db
 
 More dependencies
 
