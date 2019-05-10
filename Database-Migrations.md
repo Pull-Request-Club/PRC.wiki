@@ -26,10 +26,7 @@ Replace `explanatory-name` with something short that explains what this migratio
 
       sqitch deploy db:sqlite:prc.db
 
-- Verify sqitch on your `prc.db` with running
-
-      sqitch verify db:sqlite:new.db
-
+  Deploy will automatically verify, so no need to run `verify` manually.
 - Test reverting all sqitch on *a copy of* your `prc.db` with running
 
       sqitch revert db:sqlite:prc_copy.db
