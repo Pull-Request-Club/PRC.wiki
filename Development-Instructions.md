@@ -6,12 +6,12 @@ Install dependencies.
 
     sudo apt-get install memcached sqlite3 libssl-dev zlib1g-dev
     curl -L http://cpanmin.us | perl - App::cpanminus
-    cpanm Carton Starman
+    cpanm Carton Starman App::Sqitch
     carton install
 
 Build database.
 
-    sqlite3 prc.db < prc.sql
+    sqitch deploy db:sqlite:prc.db
 
 To get actual users, you will need to set up a GitHub app for Development purposes only. 
  - Go to https://github.com/settings/applications/new to create a new GitHub OAuth app.
