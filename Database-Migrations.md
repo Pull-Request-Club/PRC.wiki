@@ -15,9 +15,9 @@ Note that these will be stored in your `~/.sqitch/sqitch.conf`. Your name and em
 - `cd` into `sqitch/` folder
 - Run following
 
-    sqitch add YYYYMMDD-explanatory-name -n "A longer explanation"
+    sqitch add explanatory-name -n "A longer explanation"
 
-Replace `YYYYMMDD` with date, `explanatory-name` with something short that explains what this migration is about, and `A longer explanation` with whatever comment you want to add.
+Replace `explanatory-name` with something short that explains what this migration is about, and `A longer explanation` with whatever comment you want to add.
 
 - Put your deploy query to deploy file between `BEGIN` and `COMMIT`.
 - Put your revert query to revert file between `BEGIN` and `COMMIT`.
