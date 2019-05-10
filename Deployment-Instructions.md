@@ -43,3 +43,5 @@ More dependencies
 Run.
 
     CLIENT_ID=... CLIENT_SECRET=... carton exec script/prc_fastcgi.pl -l /tmp/prc.socket -n 5 -p /tmp/prc.pid -d
+
+Set up monitoring. See [this wiki page](https://github.com/kyzn/PRC/wiki/Monitoring) for details.
