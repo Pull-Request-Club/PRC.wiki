@@ -1,1 +1,1 @@
-Questions? [Twitter](https://twitter.com/PullRequestClub). [Email](kyzn@cpan.org). [IRC](https://webchat.freenode.net/?channels=pullrequestclub).
+Have questions? Contact us via [Twitter](https://twitter.com/PullRequestClub), [Email](kyzn@cpan.org), or [IRC](https://webchat.freenode.net/?channels=pullrequestclub).
