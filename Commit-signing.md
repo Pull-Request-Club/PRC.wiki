@@ -14,6 +14,11 @@ This is not specific to this project (and could be a short blog post), but still
 
       gpg2 --armor --export KEYID
 
-- Paste output to https://github.com/settings/gpg/new
+- Paste output to https://github.com/settings/gpg/new to add your key to GitHub
 
-Done!
+- Add following to your `~/.gnupg/gpg.conf` for auto-pulling public keys for auto verification. Note that this will slow down git commands with signatures: If it finds the key, subsequent commands will be fast. If it can't find the key, it will be slow each time.
+
+      keyserver hkp://pool.sks-keyservers.net
+      keyserver-options auto-key-retrieve
+
+
