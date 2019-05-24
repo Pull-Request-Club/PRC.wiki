@@ -10,6 +10,10 @@ This is not specific to this project (and could be a short blog post), but still
 
     - These would be enough: RSA (sign only), 4096, 6m (three months) 
 
+- If you want to see details of your key, run
+
+      gpg2 --list-secret-keys --keyid-format LONG
+
 - Copy key ID (Xs in 4096R/XXXXXXXXXX is the ID), then run
 
       gpg2 --armor --export KEYID
