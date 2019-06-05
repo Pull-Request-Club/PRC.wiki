@@ -11,7 +11,9 @@ Install dependencies.
 
 Build database.
 
+    cd sqitch
     sqitch deploy db:sqlite:prc.db
+    mv prc.db ..
 
 To get actual users, you will need to set up a GitHub app for Development purposes only. 
  - Go to https://github.com/settings/applications/new to create a new GitHub OAuth app.
