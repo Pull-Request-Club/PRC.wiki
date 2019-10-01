@@ -24,12 +24,12 @@ Replace `explanatory-name` with something short that explains what this migratio
 - Put your verify query to verify file between `BEGIN` and `ROLLBACK`.
 - Deploy sqitch on your `prc.db` with running
 
-      sqitch deploy db:sqlite:prc.db
+      sqitch deploy db:sqlite:../prc.db
 
   Deploy will automatically verify, so no need to run `verify` manually.
 - Test reverting all sqitch on *a copy of* your `prc.db` with running
 
-      sqitch revert db:sqlite:prc_copy.db
+      sqitch revert db:sqlite:../prc_copy.db
 
 - If all went well, get rid of `prc_copy.db` and keep going with `prc.db` with latest migration deployed.
 
@@ -40,4 +40,4 @@ This will be needed when someone else submit a database migration, and you need 
 - Go to latest master (or wherever this new migration is).
 - Run
 
-      sqitch deploy db:sqlite:prc.db
+      sqitch deploy db:sqlite:../prc.db
