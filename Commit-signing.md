@@ -1,4 +1,4 @@
-This is not specific to this project (and could be a short blog post), but still is here for reference for now. It's not necessary for contributing to PRC but is definitely recommended.
+This is not specific to this project (and could be a short blog post), but still is here for reference for now. It's not necessary for contributing to PRC but is recommended.
 
 - Install GnuPG2
 
