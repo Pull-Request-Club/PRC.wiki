@@ -34,7 +34,7 @@ Run with starman, with SSL.
       --ssl-cert-file=/etc/letsencrypt/live/pullrequest.club/fullchain.pem \
       prc.psgi
 
-Manually getting people that will get an assignment.
+People who are waiting for an assignment right now:
 
     select user_id, github_login, is_deactivated, tos_agree_time
     from user u
@@ -43,13 +43,16 @@ Manually getting people that will get an assignment.
     and not exists (
       select * from assignment a
       where u.user_id = a.user_id
-      and a.status = 0
+      and (
+        a.status = 0
+        or
+        month > strftime('%Y-%m','now')
+      )
     );
 
-Manually getting repos that expects an assignee.
+Repos that can be assigned to people above.
 
     .width 5 5 50 10 5 5
-
     select repo_id, org_id, github_full_name,
     github_language as lang,
     github_open_issues_count as issue,
