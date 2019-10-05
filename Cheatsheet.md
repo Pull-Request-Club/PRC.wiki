@@ -38,8 +38,8 @@ Manually getting people that will get an assignment.
 
     select user_id, github_login, is_deactivated, tos_agree_time
     from user u
-    where assignment_level = 10
-    and is_deactivated =0
+    where is_receiving_assignments = 1
+    and is_deactivated = 0
     and not exists (
       select * from assignment a
       where u.user_id = a.user_id
@@ -48,49 +48,26 @@ Manually getting people that will get an assignment.
 
 Manually getting repos that expects an assignee.
 
-    .width 5 50 10 5 5
-    select repo_id, github_full_name,
-    github_language as lang,
-    github_open_issues_count as issue,
-    github_stargazers_count as star from repo
-    where accepting_assignees = 1 and gone_missing = 0
-    and user_id in (
-      select user_id from user where assignee_level = 10
-      and is_deactivated = 0
-    )
-    order by issue,star;
+    .width 5 5 50 10 5 5
 
-Same as above, limited to repos that never had a completed assignment.
-
-    .width 5 50 10 5 5
-    select repo_id, github_full_name,
+    select repo_id, org_id, github_full_name,
     github_language as lang,
     github_open_issues_count as issue,
     github_stargazers_count as star from repo
     where accepting_assignees = 1 and gone_missing = 0
     and not exists (
-      select * from assignment where
-      assignment.repo_id = repo.repo_id
-      and assignment.status = 10
-    )
-    and user_id in (
-      select user_id from user where assignee_level = 10
-      and is_deactivated = 0
-    )
-    order by issue,star;
+      select * from assignment
+      where assignment.repo_id = repo.repo_id
+      and julianday('now')-julianday(month) < 120
+    ) and user_id in (
+      select user_id from user where is_deactivated = 0
+    ) order by issue,star;
 
 Get a list of all assignments
 
-    select strftime('%m', month) as month,
-    user.github_login, user.user_id,
-    repo.repo_id, repo.github_full_name, status
-    from assignment
-    join repo on repo.repo_id = assignment.repo_id
-    join user on user.user_id = assignment.user_id;
-
-Authors & count of assignments of their repos
-
-    select github_login, count(*) from assignment
-    join repo on repo.repo_id = assignment.repo_id
-    join user on repo.user_id = user.user_id
-    group by 1 order by 2;
+    select strftime('%m', month) as month, a.assignment_id,
+    u.github_login, u.last_login_time,
+    r.github_full_name,
+    a.status, a.update_time from assignment a
+    join repo r on r.repo_id = a.repo_id
+    join user u on u.user_id = a.user_id;
