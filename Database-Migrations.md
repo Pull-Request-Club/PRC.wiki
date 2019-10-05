@@ -27,11 +27,13 @@ Replace `explanatory-name` with something short that explains what this migratio
       sqitch deploy db:sqlite:../prc.db
 
   Deploy will automatically verify, so no need to run `verify` manually.
-- Test reverting all sqitch on *a copy of* your `prc.db` with running
+- `cd` back `..` out of `sqitch/` folder. Create new/updated result classes.
 
-      sqitch revert db:sqlite:../prc_copy.db
-
-- If all went well, get rid of `prc_copy.db` and keep going with `prc.db` with latest migration deployed.
+      carton run script/prc_create.pl \
+      model PRCDB DBIC::Schema PRC::Schema \
+      create=static components=TimeStamp \
+      rel_name_map="{repoes => \"repos\"}" \
+      dbi:SQLite:prc.db on_connect_do="PRAGMA foreign_keys = ON"
 
 ## Deploying a migration
 
