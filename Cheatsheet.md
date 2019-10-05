@@ -74,3 +74,12 @@ Get a list of all assignments
     a.status, a.update_time from assignment a
     join repo r on r.repo_id = a.repo_id
     join user u on u.user_id = a.user_id;
+
+Using `reply` interpreter:
+
+    ~/PRC$ reply -Ilib -Ilocal/lib/perl5 -MPRC::Model::PRCDB
+    0> my $schema = PRC::Model::PRCDB->new; 1
+    $res[0] = 1
+
+    1> $schema->resultset('User')->find(1)->github_login;
+    $res[1] = 'kyzn'
