@@ -1,7 +1,3 @@
-Add a new model. Create new result classes. Note that while this command is quite helpful when adding new tables, it adds a lot of comments and remove some of existing functionality. Use with caution, don't commit blindly.
-
-    carton run script/prc_create.pl model PRCDB DBIC::Schema PRC::Schema create=static components=TimeStamp dbi:SQLite:prc.db on_connect_do="PRAGMA foreign_keys = ON"
-
 Uninstall nginx and cleanup.
 
     apt purge -y nginx nginx-common && apt autoremove -y
