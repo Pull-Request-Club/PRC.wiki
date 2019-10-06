@@ -77,7 +77,7 @@ Get a list of all assignments
 
 Using `reply` interpreter:
 
-    ~/PRC$ reply -Ilib -Ilocal/lib/perl5 -MPRC::Model::PRCDB
+    ~/PRC$ DBIC_TRACE=1 reply -Ilib -Ilocal/lib/perl5 -MPRC::Model::PRCDB
     0> my $schema = PRC::Model::PRCDB->new; 1
     $res[0] = 1
 
