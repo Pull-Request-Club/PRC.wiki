@@ -25,6 +25,6 @@
 
         0 * * * * zcat -f /var/log/nginx/access.log* | goaccess --log-format=COMBINED > /var/www/html/goaccess/index.html
 
-Optional: Rotate nginx logs more than default of 14:
+6) Optional: Rotate nginx logs more than default of 14:
 
         perl -p -i -e "s/rotate 14/rotate 180/" /etc/logrotate.d/nginx
