@@ -79,7 +79,7 @@ Get a list of all assignments
 Install `reply` interpreter:
 
     sudo apt-get install libncurses5-dev libreadline-dev
-    cpanm Term::ReadLine::Gnu Reply
+    cpanm Term::ReadLine::Gnu Reply JSON::XS
 
 Using `reply` interpreter:
 
