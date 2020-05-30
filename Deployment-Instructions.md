@@ -1,12 +1,11 @@
-# 16.04 with nginx, no docker
+# Ubuntu 20.04
 
 Install some dependencies.
 
-    add-apt-repository ppa:certbot/certbot
-    apt update
-    apt install -y gcc libssl-dev make memcached nginx sqlite3
+    apt update && apt upgrade -y
+    apt install -y certbot gcc libssl-dev libz-dev make memcached nginx sqlite3
     curl -L http://cpanmin.us | perl - App::cpanminus
-    cpanm Carton Starman App::Sqitch
+    cpanm Carton Starman App::Sqitch DBD::SQLite
 
 Set up nginx.
 
@@ -20,12 +19,18 @@ Set up nginx.
 
 Set up firewall.
 
-    ufw enable
+    ufw allow 'OpenSSH'
     ufw allow 'Nginx Full'
+    ufw enable
+
+For following to work, you need `A` DNS record pointing to your machine.
+From your local client, do this to confirm:
+
+    dig pullrequest.club +nostats +nocomments +nocmd
 
 Get your SSL certificate for HTTPS. Redirect 80 to 443 when asked.
 
-    apt install python-certbot-nginx
+    apt install python3-certbot-nginx
     certbot --nginx -d pullrequest.club -d www.pullrequest.club
 
 Get the repository.
@@ -34,7 +39,10 @@ Get the repository.
 
 Start a new DB.
 
+    cd sqitch
     sqitch deploy db:sqlite:prc.db
+    mv prc.db ..
+    cd ..
 
 More dependencies
 
@@ -43,5 +51,3 @@ More dependencies
 Run.
 
     CLIENT_ID=... CLIENT_SECRET=... carton exec script/prc_fastcgi.pl -l /tmp/prc.socket -n 5 -p /tmp/prc.pid -d
-
-Set up monitoring. See [this wiki page](https://github.com/kyzn/PRC/wiki/Monitoring) for details.
