@@ -6,7 +6,8 @@ Install dependencies.
 
     sudo apt-get install memcached sqlite3 libssl-dev zlib1g-dev
     curl -L http://cpanmin.us | perl - App::cpanminus
-    cpanm Carton Starman App::Sqitch DBD::SQLite DDP
+    cpanm Carton Starman App::Sqitch DBD::SQLite
+    cpanm DDP LWP::Protocol::https JSON::XS
     carton install
 
 Build database.
