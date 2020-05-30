@@ -75,6 +75,12 @@ Get a list of all assignments
     join repo r on r.repo_id = a.repo_id
     join user u on u.user_id = a.user_id;
 
+
+Install `reply` interpreter:
+
+    sudo apt-get install libncurses5-dev libreadline-dev
+    cpanm Term::ReadLine::Gnu Reply
+
 Using `reply` interpreter:
 
     ~/PRC$ DBIC_TRACE=1 reply -Ilib -Ilocal/lib/perl5 -MPRC::Model::PRCDB
