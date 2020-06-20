@@ -25,6 +25,10 @@ Run all tests. (This is WIP)
 
     prove -lmv t/*
 
+Run dependencies.
+
+    service memcached start
+
 Run the app locally. Copy your Client ID and Client Secret.
 
     CLIENT_ID=... CLIENT_SECRET=... DBIC_TRACE=1 carton exec script/prc_server.pl -r -d
