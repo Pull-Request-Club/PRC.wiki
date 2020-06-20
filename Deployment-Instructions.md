@@ -47,6 +47,7 @@ Start a new DB.
 More dependencies
 
     carton install
+    service memcached start
 
 Run.
 
