@@ -40,7 +40,7 @@ Replace `explanatory-name` with something short that explains what this migratio
 
 This will be needed when someone else submit a database migration, and you need to update your existing database.
 
-- Go to latest master (or wherever this new migration is).
+- Go to latest main (or wherever this new migration is).
 - Run
 
       sqitch deploy db:sqlite:../prc.db
