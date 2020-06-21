@@ -32,7 +32,8 @@ Replace `explanatory-name` with something short that explains what this migratio
       carton run script/prc_create.pl \
       model PRCDB DBIC::Schema PRC::Schema \
       create=static components=TimeStamp \
-      rel_name_map="{repoes => \"repos\"}" \
+      rel_name_map="{repoes => \"repos\", \
+      user_emails_opt_in => \"user_email_opt_ins\"}" \
       dbi:SQLite:prc.db on_connect_do="PRAGMA foreign_keys = ON"
 
 ## Deploying a migration
