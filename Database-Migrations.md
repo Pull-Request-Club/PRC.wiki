@@ -7,6 +7,7 @@ We are going to use Sqitch for database migrations. [See this link](https://sqit
       sqitch config --user engine.sqlite.client `which sqlite3`
       sqitch config --user user.name "`git config user.name`"
       sqitch config --user user.email "`git config user.email`"
+      sqitch config --bool deploy.verify true
 
 Note that these will be stored in your `~/.sqitch/sqitch.conf`. Your name and email will be publicly visible in `sqitch.plan` of our repository when you submit a migration.
 
