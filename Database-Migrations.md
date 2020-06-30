@@ -28,16 +28,18 @@ Replace `explanatory-name` with something short that explains what this migratio
       sqitch deploy db:sqlite:../prc.db --verify
 
   Deploy will automatically verify, so no need to run `verify` manually.
-- `cd` back `..` out of `sqitch/` folder. Create new/updated result classes.
+- `cd` back `..` out of `sqitch/` folder.
+- Create new/updated result classes as:
 
       carton run script/prc_create.pl \
       model PRCDB DBIC::Schema PRC::Schema \
-      create=static components=TimeStamp \
+      create=static overwrite_modifications=1 \
+      components=TimeStamp \
       rel_name_map="{repoes => \"repos\", \
       user_emails_opt_in => \"user_email_opt_ins\"}" \
       dbi:SQLite:prc.db on_connect_do="PRAGMA foreign_keys = ON"
 
-Do not commit removal of `set_on_create => 1` and `set_on_update => 1`.
+- Add changes selectively. Do not commit removal of `set_on_update` or `set_on_create`.
 
 ## Deploying a migration
 
