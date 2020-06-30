@@ -37,6 +37,8 @@ Replace `explanatory-name` with something short that explains what this migratio
       user_emails_opt_in => \"user_email_opt_ins\"}" \
       dbi:SQLite:prc.db on_connect_do="PRAGMA foreign_keys = ON"
 
+Do not commit removal of `set_on_create => 1` and `set_on_update => 1`.
+
 ## Deploying a migration
 
 This will be needed when someone else submit a database migration, and you need to update your existing database.
