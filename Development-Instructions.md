@@ -23,7 +23,7 @@ To get actual users, you will need to set up a GitHub app for Development purpos
 
 Run all tests. (This is WIP)
 
-    prove -lmv t/*
+    carton exec prove -lmv t/*
 
 Run dependencies.
 
