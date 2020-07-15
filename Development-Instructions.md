@@ -10,11 +10,10 @@ Install dependencies.
     cpanm DDP LWP::Protocol::https JSON::XS
     carton install
 
-Build database.
+Build database. Leave it in `sqitch/` folder.
 
     cd sqitch
     sqitch deploy db:sqlite:prc.db
-    mv prc.db ..
 
 To get actual users, you will need to set up a GitHub app for Development purposes only. 
  - Go to https://github.com/settings/applications/new to create a new GitHub OAuth app.
