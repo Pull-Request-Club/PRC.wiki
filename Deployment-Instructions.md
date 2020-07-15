@@ -41,7 +41,6 @@ Start a new DB.
 
     cd sqitch
     sqitch deploy db:sqlite:prc.db
-    mv prc.db ..
     cd ..
 
 More dependencies
