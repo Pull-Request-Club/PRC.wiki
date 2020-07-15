@@ -50,3 +50,12 @@ This will be needed when someone else submit a database migration, and you need 
 - Run
 
       sqitch deploy db:sqlite:prc.db --verify
+
+## Reverting last migration
+
+This can be useful in dev environment. And can be used to verify your "revert" script works fine.
+
+- `cd` into `sqitch/` folder (where `prc.db` is)
+- Run
+
+      sqitch revert db:sqlite:prc.db --to=HEAD^1
