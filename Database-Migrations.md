@@ -25,7 +25,7 @@ Replace `explanatory-name` with something short that explains what this migratio
 - Put your verify query to verify file between `BEGIN` and `ROLLBACK`.
 - Deploy sqitch on your `prc.db` with running
 
-      sqitch deploy db:sqlite:../prc.db --verify
+      sqitch deploy db:sqlite:prc.db --verify
 
   Deploy will automatically verify, so no need to run `verify` manually.
 - `cd` back `..` out of `sqitch/` folder.
@@ -37,7 +37,7 @@ Replace `explanatory-name` with something short that explains what this migratio
       components=TimeStamp \
       rel_name_map="{repoes => \"repos\", \
       user_emails_opt_in => \"user_email_opt_ins\"}" \
-      dbi:SQLite:prc.db on_connect_do="PRAGMA foreign_keys = ON"
+      dbi:SQLite:sqitch/prc.db on_connect_do="PRAGMA foreign_keys = ON"
 
 - Add changes selectively. Do not commit removal of `set_on_update` or `set_on_create`.
 
@@ -46,6 +46,7 @@ Replace `explanatory-name` with something short that explains what this migratio
 This will be needed when someone else submit a database migration, and you need to update your existing database.
 
 - Go to latest main (or wherever this new migration is).
+- `cd` into `sqitch/` folder (where `prc.db` is)
 - Run
 
-      sqitch deploy db:sqlite:../prc.db --verify
+      sqitch deploy db:sqlite:prc.db --verify
