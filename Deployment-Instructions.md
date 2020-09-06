@@ -48,6 +48,10 @@ More dependencies
     carton install
     service memcached start
 
-Run.
+Run:
 
     cd /root/PRC && CLIENT_ID=... CLIENT_SECRET=... carton exec script/prc_fastcgi.pl -l /tmp/prc.socket -n 5 -p /tmp/prc.pid -d
+
+Or run with secrets.yml:
+
+    cd /root/PRC && carton exec script/prc_fastcgi.pl -l /tmp/prc.socket -n 5 -p /tmp/prc.pid -d
