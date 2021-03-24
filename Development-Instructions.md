@@ -4,11 +4,22 @@ Get the repository.
 
 Install dependencies.
 
+    # If on macOS, install brew
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    # Then install memcached through brew
+    brew install memcached
+
+    # If on a Ubuntu flavored system, use apt-get instead
     sudo apt-get install memcached sqlite3 libssl-dev zlib1g-dev
-    curl -L http://cpanmin.us | perl - App::cpanminus
-    cpanm Carton Starman App::Sqitch DBD::SQLite
-    cpanm DDP LWP::Protocol::https JSON::XS
-    carton install
+
+    # Get latest perl version via perlbrew
+    \curl -L https://install.perlbrew.pl | bash
+    perlbrew install -j 4 stable
+    perlbrew switch $(perlbrew list)
+    perlbrew install-cpanm
+
+    # Install CPAN deps
+    cpanm Carton Starman App::Sqitch DBD::SQLite DDP LWP::Protocol::https JSON::XS
 
 Build database. Leave it in `sqitch/` folder.
 
