@@ -28,6 +28,7 @@ Build database. Leave it in `sqitch/` folder.
 
 To get actual users, you will need to set up a GitHub app for Development purposes only. 
  - Go to https://github.com/settings/applications/new to create a new GitHub OAuth app.
+   - If you previously created an app, you should see it in https://github.com/settings/developers
  - Make sure the callback url points to localhost (eg: `http://localhost:3000/callback`)
  - Note your `Client ID` and `Client Secret`.
 
