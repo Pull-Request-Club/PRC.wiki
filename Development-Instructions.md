@@ -40,10 +40,14 @@ Run dependencies.
 
     service memcached start
 
-Run the app locally. Copy your Client ID and Client Secret.
+Create a `secrets.yml` file at the root folder of the project that looks like below. CLIENT_ID and CLIENT_SECRET are for the GitHub app. ENC_KEY and HMAC_KEY are 128 bit keys, anything goes. SG_API_KEY is sendgrid key to test sending emails, it's not required otherwise.
 
-    CLIENT_ID=... CLIENT_SECRET=... DBIC_TRACE=1 carton exec script/prc_server.pl -r -d
+    CLIENT_ID: ....
+    CLIENT_SECRET: ....
+    ENC_KEY: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    HMAC_KEY: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    SG_API_KEY: ....
 
-Or run with secrets.yml
+Then run the app locally:
 
     DBIC_TRACE=1 carton exec script/prc_server.pl -r -d
