@@ -20,6 +20,7 @@ Install dependencies.
 
     # Install CPAN deps
     cpanm Carton Starman App::Sqitch DBD::SQLite DDP LWP::Protocol::https JSON::XS
+    carton install
 
 Build database. Leave it in `sqitch/` folder.
 
