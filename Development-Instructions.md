@@ -37,9 +37,13 @@ Run all tests. (This is WIP)
 
     carton exec prove -lmv t/*
 
-Run dependencies.
+Run memcached. On ubuntu:
 
     service memcached start
+
+Or on MacOS:
+
+    memcached start -d
 
 Create a `secrets.yml` file at the root folder of the project that looks like below. CLIENT_ID and CLIENT_SECRET are for the GitHub app. ENC_KEY and HMAC_KEY are 128 bit keys, anything goes. SG_API_KEY is sendgrid key to test sending emails, it's not required otherwise.
 
