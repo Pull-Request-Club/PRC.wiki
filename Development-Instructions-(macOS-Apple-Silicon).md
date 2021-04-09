@@ -1,6 +1,3 @@
-# Note: This is incomplete and not working at the moment.
-
-
 # Installation
 
 Get the repository.
@@ -27,9 +24,26 @@ Install dependencies.
 
     # Install CPAN deps
     cpanm Carton Starman App::Sqitch DBD::SQLite DDP LWP::Protocol::https JSON::XS
-    carton install
 
-`carton install` currently fails for `Crypt-DES-2.07` with `DES.xs:39:3: error: implicit declaration of function 'perl_des_expand_key' is invalid in C99`.
+Here we're going to do one hack for `Crypt::DES`, for `2.07` install fails with `DES.xs:39:3: error: implicit declaration of function 'perl_des_expand_key' is invalid in C99`.
+
+Go to a different directory, for example `/tmp`.
+
+    cd /tmp
+    git clone https://github.com/kyzn/Crypt-DES && cd Crypt-DES
+    # Install it once to perlbrew
+    perl Makefile.PL
+    make
+    make install
+    # And install it once to where "carton install" would install it. Update the path to your PRC directory.
+    mkdir ~/Projects/PRC/local
+    perl Makefile.PL INSTALL_BASE=~/Projects/PRC/local
+    make
+    make install
+    
+    # And then install the rest with carton
+    cd ~/Projects/PRC
+    carton install
 
 # Database Setup
 
