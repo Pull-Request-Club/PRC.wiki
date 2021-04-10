@@ -25,7 +25,7 @@ Install dependencies.
     # Install CPAN deps
     cpanm Carton Starman App::Sqitch DBD::SQLite DDP LWP::Protocol::https JSON::XS
 
-Here we're going to do one hack for `Crypt::DES`, for `2.07` install fails with `DES.xs:39:3: error: implicit declaration of function 'perl_des_expand_key' is invalid in C99`.
+Here we're going to do one hack for `Crypt::DES`, for `2.07` install fails with `DES.xs:39:3: error: implicit declaration of function 'perl_des_expand_key' is invalid in C99`. This hack will not be needed when the module is updated for the `-Wimplicit-function-declaration` flag.
 
 Go to a different directory, for example `/tmp`.
 
