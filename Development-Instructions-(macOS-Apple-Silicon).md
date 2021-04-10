@@ -15,6 +15,9 @@ Install dependencies.
     brew install openssl
     # Then add this to your profile (~/.bash_profile, ~/.bashrc, ~/.zshrc, whichever you use)
     export PATH="/opt/homebrew/opt/openssl@1.1/bin:$PATH"
+    # Run these two to avoid "perl is loading libcrypto in an unsafe way" errors
+    sudo ln -s /opt/homebrew/opt/openssl@1.1/lib/libssl.1.1.dylib /usr/local/lib/libssl.dylib
+    sudo ln -s /opt/homebrew/opt/openssl@1.1/lib/libcrypto.1.1.dylib /usr/local/lib/libcrypto.dylib
 
     # Get latest perl version via perlbrew
     \curl -L https://install.perlbrew.pl | bash
@@ -23,6 +26,7 @@ Install dependencies.
     perlbrew install-cpanm
 
     # Install CPAN deps
+    OPENSSL_PREFIX=/opt/homebrew/opt/openssl@1.1 cpanm Net::SSLeay
     cpanm Carton Starman App::Sqitch DBD::SQLite DDP LWP::Protocol::https JSON::XS
 
 Here we're going to do one hack for `Crypt::DES`, for `2.07` install fails with `DES.xs:39:3: error: implicit declaration of function 'perl_des_expand_key' is invalid in C99`. This hack will not be needed when the module is updated for the `-Wimplicit-function-declaration` flag.
@@ -43,7 +47,7 @@ Go to a different directory, for example `/tmp`.
     
     # And then install the rest with carton
     cd ~/Projects/PRC
-    carton install
+    OPENSSL_PREFIX=/opt/homebrew/opt/openssl@1.1 carton install
 
 # Database Setup
 
