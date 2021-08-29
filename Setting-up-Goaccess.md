@@ -27,8 +27,7 @@
 
 6) Add following root crontab with `sudo crontab -e`.
 
-       0 * * * * zcat -f /var/log/nginx/access.log* | goaccess --log-format=COMBINED > /var/www/html/goaccess/index.html
-
+       0 * * * * /usr/bin/zcat -f /var/log/nginx/access.log* > /tmp/goaccess-tmp && /usr/bin/goaccess --log-format=COMBINED /tmp/goaccess-tmp > /var/www/html/goaccess/index.html && rm /tmp/goaccess-tmp
 7) Optional: Rotate nginx logs more than default of 14:
 
        perl -p -i -e "s/rotate 14/rotate 180/" /etc/logrotate.d/nginx
