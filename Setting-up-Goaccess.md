@@ -17,7 +17,7 @@
 
 4) Restart nginx with
 
-      systemctl reload nginx
+        systemctl reload nginx
 
 5) Add following to `/etc/goaccess.conf`, or alternatively uncomment lines 13, 36 and 64.
 
