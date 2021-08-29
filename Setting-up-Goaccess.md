@@ -15,16 +15,20 @@
                        auth_basic_user_file /var/www/html/goaccess/.htpasswd;
                }
 
-4) Add following to `/etc/goaccess.conf`, or alternatively uncomment lines 13, 36 and 64.
+4) Restart nginx with
+
+    systemctl reload nginx
+
+5) Add following to `/etc/goaccess.conf`, or alternatively uncomment lines 13, 36 and 64.
 
         time-format %H:%M:%S
         date-format %d/%b/%Y
         log-format %h %^[%d:%t %^] "%r" %s %b "%R" "%u"
 
-5) Add following root crontab with `sudo crontab -e`.
+6) Add following root crontab with `sudo crontab -e`.
 
         0 * * * * zcat -f /var/log/nginx/access.log* | goaccess --log-format=COMBINED > /var/www/html/goaccess/index.html
 
-6) Optional: Rotate nginx logs more than default of 14:
+7) Optional: Rotate nginx logs more than default of 14:
 
         perl -p -i -e "s/rotate 14/rotate 180/" /etc/logrotate.d/nginx
