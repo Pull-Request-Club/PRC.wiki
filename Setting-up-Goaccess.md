@@ -15,7 +15,7 @@
                        auth_basic_user_file /var/www/html/goaccess/.htpasswd;
                }
 
-4) Add following to `/etc/goaccess.conf`, or alternatively uncomment lines 12, 28 and 54.
+4) Add following to `/etc/goaccess.conf`, or alternatively uncomment lines 13, 36 and 64.
 
         time-format %H:%M:%S
         date-format %d/%b/%Y
