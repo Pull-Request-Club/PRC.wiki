@@ -9,11 +9,11 @@
 
 3) Add this to `/etc/nginx/sites-available/default`:
 
-        location ^~ /goaccess/ {
-          try_files $uri $uri/ =404;
-          auth_basic "Restricted area.";
-          auth_basic_user_file /var/www/html/goaccess/.htpasswd;
-        }
+               location ^~ /goaccess/ {
+                       try_files $uri $uri/ =404;
+                       auth_basic "Restricted area.";
+                       auth_basic_user_file /var/www/html/goaccess/.htpasswd;
+               }
 
 4) Add following to `/etc/goaccess.conf`, or alternatively uncomment lines 12, 28 and 54.
 
